@@ -24,14 +24,16 @@ Para asegurar una correcta organización, las responsabilidades se dividen de la
 * **Aina** - *Desarrollo Back-end y Base de Datos:* Creación de la lógica del servidor, gestión de usuarios UAB y sistema de reservas.
 
 ## 4. Cronograma (Gantt, PERT y Ruta Crítica)
-| Actividad | Predecesoras | Duración | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **A. Análisis y catálogo inicial** | — | 2 sem. | ⬜ | ⬜ | | | | | | | |
-| **B. Reglamento y gobernanza** | — | 2 sem. | ⬜ | ⬜ | | | | | | | |
-| **C. Desarrollo App en AppSheet** | A, B | 2 sem. | | | ⬜ | ⬜ | | | | | |
-| **E. Acondicionamiento y QR** | A | 2 sem. | | | ⬜ | ⬜ | | | | | |
-| **D. Dashboard y pruebas UX** | C | 1 sem. | | | | | ⬜ | | | | |
-| **F. Alta y verificación inventario** | C, E | 1 sem. | | | | | ⬜ | | | | |
-| **G. Campaña comunicación UAB** | B, F | 1 sem. | | | | | | ⬜ | | | |
-| **H. Operación piloto y talleres** | D, F, G | 2 sem. | | | | | | | ⬜ | ⬜ | |
-| **I. Evaluación e informe final** | H | 1 sem. | | | | | | | | | ⬜ |
+### Diagrama de Gantt (Planificación de 9 semanas)
+
+| Actividad | Predecesoras | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **A. Análisis y catálogo inicial** | — | ⬜ | ⬜ | | | | | | | |
+| **B. Reglamento y gobernanza** | — | ⬜ | ⬜ | | | | | | | |
+| **C. Desarrollo App en AppSheet** | A, B | | | ⬜ | ⬜ | | | | | |
+| **E. Acondicionamiento y QR** | A | | | ⬜ | ⬜ | | | | | |
+| **D. Dashboard y pruebas UX** | C | | | | | ⬜ | | | | |
+| **F. Alta y verificación inventario** | C, E | | | | | ⬜ | | | | |
+| **G. Campaña comunicación UAB** | B, F | | | | | | ⬜ | | | |
+| **H. Operación piloto y talleres** | D, F, G | | | | | | | ⬜ | ⬜ | |
+| **I. Evaluación y cierre** | H | | | | | | | | | ⬜ |
