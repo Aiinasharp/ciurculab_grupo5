@@ -40,7 +40,15 @@ Para asegurar una correcta organización, las responsabilidades se dividen de la
 
 ### Análisis PERT y Ruta Crítica
 
-Para determinar la duración mínima del proyecto y gestionar los posibles desajustes de los plazos, hemos aplicado la metodología **PERT** (estimando escenarios optimista $t_o$, más probable $t_m$ y pesimista $t_p$ mediante $t_e = \frac{t_o + 4t_m + t_p}{6}$) junto con el método de la **Ruta Crítica (CPM)**:
+Para calcular cuánto durará cada tarea y encontrar el camino más largo del proyecto (Ruta Crítica), hemos usado la fórmula PERT:
+
+$$t_e = \frac{t_o + 4t_m + t_p}{6}$$
+
+Donde:
+* **$t_e$**: Tiempo esperado (la duración media que usamos para planificar).
+* **$t_o$**: Tiempo optimista (si todo sale perfecto y rápido).
+* **$t_m$**: Tiempo más probable (lo que suele tardar en condiciones normales).
+* **$t_p$**: Tiempo pesimista (si surgen retrasos o problemas).
 
 * **Duración total esperada:** **9 semanas**.
 * **Ruta Crítica principal:** $A \rightarrow C \rightarrow F \rightarrow G \rightarrow H \rightarrow I$ ($2 + 2 + 1 + 1 + 2 + 1 = \mathbf{9\text{ semanas}}$). Cualquier retraso en estas actividades (o en sus paralelas **B** y **E**, que comparten idéntica duración) hace que la fecha de cierre del proyecto no sea la esperada.
