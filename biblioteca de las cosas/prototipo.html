@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo · CircuLab</title>
+<style>
+:root{--papel:#F2F4EF;--tinta:#16262B;--suave:#5B6B6E;--linea:#D5DAD3;--verde:#0F6B5E;--ambar:#E6A400;--rojo:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1rem/1.6 "Segoe UI",Arial,sans-serif}
+a{color:var(--verde);font-weight:600;text-decoration:none}
+h1,h3{font-family:"Trebuchet MS","Segoe UI",sans-serif;line-height:1.15}
+h1{font-size:2.4rem;font-weight:800;margin:0 0 8px}
+h3{font-size:1.2rem;margin:26px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--linea)}
+.logo{font:800 1.25rem "Trebuchet MS",sans-serif;color:var(--tinta)}
+main{max-width:1000px;margin:0 auto;padding:30px 20px 50px}
+.intro{max-width:70ch}
+.nota{font-size:.9rem;color:var(--suave)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.kpis>div,.panel,article{background:#fff;border:1px solid var(--linea);border-radius:8px;padding:14px}
+.kpis b{display:block;font:800 1.9rem "Trebuchet MS",sans-serif;color:var(--verde)}
+.kpis b.r{color:var(--rojo)}
+.panel{overflow-x:auto}
+.btn{display:inline-block;background:var(--verde);color:#fff;padding:10px 18px;border-radius:6px;font:inherit;font-weight:600;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--verde);border:2px solid var(--verde)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th,td{padding:8px;text-align:left;border-bottom:1px solid var(--linea)}
+.estado{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.8rem;font-weight:600;border:1px solid}
+.ok{color:var(--verde);border-color:var(--verde)}
+.no{color:#8a5a00;border-color:var(--ambar);background:#FFF6DB}
+.mal{color:var(--rojo);border-color:var(--rojo)}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.cat article h3{margin:0 0 2px;font-size:1.05rem}
+.cat article p{margin:2px 0 8px;font-size:.9rem;color:var(--suave)}
+.filtros,.form{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:10px 0}
+label{display:flex;flex-direction:column;font-size:.85rem;font-weight:600;gap:4px}
+select,input{font:inherit;padding:8px;border:1px solid var(--suave);border-radius:6px;background:#fff;min-width:150px}
+button.mini{background:var(--verde);color:#fff;border:0;border-radius:5px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+.fila-mal td{background:#FDECEA}
+@media (max-width:700px){.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="logo">CircuLab</span>
+  <a href="index.html">← Volver a la web</a>
+</header>
+<main>
+  <h1>Prototipo de gestión de préstamos</h1>
+  <p class="intro">Registra préstamos y devoluciones y mira cómo cambia el estado de cada objeto. Los datos son ficticios y se guardan solo en tu navegador.</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h3>Catálogo</h3>
+  <div class="filtros">
+    <label>Categoría<select id="fcat"></select></label>
+    <label>Buscar<input id="fbus" type="search" placeholder="Ej. proyector"></label>
+  </div>
+  <div class="cat" id="catalogo"></div>
+
+  <h3 id="nuevo">Nuevo préstamo</h3>
+  <div class="panel">
+    <div class="form">
+      <label>Objeto (solo libres)<select id="sobj"></select></label>
+      <label>Socio<select id="ssoc"></select></label>
+      <label>Duración<select id="sdias"><option value="3">3 días</option><option value="5">5 días</option><option value="7" selected>7 días</option></select></label>
+      <button class="btn" id="registrar">Registrar préstamo</button>
+    </div>
+    <p class="nota" id="msg" role="status"></p>
+  </div>
+
+  <h3>Préstamos</h3>
+  <div class="panel">
+    <table id="tabla">
+      <thead><tr><th>Objeto</th><th>Socio</th><th>Salida</th><th>Prevista</th><th>Estado</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <p><button class="btn alt" id="reset">Restablecer datos de ejemplo</button></p>
+  <p class="nota">Datos ficticios. Es un prototipo: no hay inicio de sesión ni base de datos real.</p>
+</main>
+
+<script>
+const KEY = "circulab-proto-v1";
+const hoy = () => new Date().toISOString().slice(0, 10);
+const suma = d => { const x = new Date(); x.setDate(x.getDate() + d); return x.toISOString().slice(0, 10); };
+
+function ejemplo() {
+  return {
+    objetos: [
+      ["O01","Taladro percutor","Bricolaje y fabricación"],["O02","Sierra de calar","Bricolaje y fabricación"],
+      ["O03","Kit de soldadura","Electrónica y sensores"],["O04","Multímetro","Electrónica y sensores"],
+      ["O05","Kit Raspberry Pi","Electrónica y sensores"],["O06","Sensor de calidad del aire","Electrónica y sensores"],
+      ["O07","Proyector","Audiovisual"],["O08","Altavoz portátil","Audiovisual"],
+      ["O09","Cámara reflex","Audiovisual"],["O10","Tienda de campaña","Eventos y acampada"],
+      ["O11","Mesa plegable","Eventos y acampada"],["O12","Carpa para eventos","Eventos y acampada"]
+    ].map(o => ({ id: o[0], nom: o[1], cat: o[2] })),
+    socios: ["Laura García","Marc Puig","Sara Ortega","Pau Vidal","Nora Benali","Iván Roca"],
+    prestamos: [
+      { id: "P1", obj: "O07", soc: "Marc Puig", sal: suma(-12), prev: suma(-5), dev: null },
+      { id: "P2", obj: "O01", soc: "Sara Ortega", sal: suma(-10), prev: suma(-3), dev: null },
+      { id: "P3", obj: "O10", soc: "Pau Vidal", sal: suma(-2), prev: suma(5), dev: null },
+      { id: "P4", obj: "O04", soc: "Laura García", sal: suma(-20), prev: suma(-13), dev: suma(-14) },
+      { id: "P5", obj: "O08", soc: "Nora Benali", sal: suma(-9), prev: suma(-2), dev: suma(-3) }
+    ]
+  };
+}
+
+let D;
+try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) { D = null; }
+if (!D) D = ejemplo();
+const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+const abierto = o => D.prestamos.some(p => p.obj === o.id && !p.dev);
+const retrasado = p => !p.dev && p.prev < hoy();
+const nombre = id => D.objetos.find(o => o.id === id).nom;
+const $ = id => document.getElementById(id);
+
+function render() {
+  const libres = D.objetos.filter(o => !abierto(o));
+  const nRet = D.prestamos.filter(retrasado).length;
+  $("kpis").innerHTML =
+    `<div><b>${D.objetos.length}</b>objetos</div><div><b>${libres.length}</b>disponibles</div>` +
+    `<div><b>${D.objetos.length - libres.length}</b>prestados</div><div><b class="r">${nRet}</b>retrasados</div>`;
+
+  const cats = ["Todas", ...new Set(D.objetos.map(o => o.cat))];
+  const fc = $("fcat").value || "Todas";
+  $("fcat").innerHTML = cats.map(c => `<option ${c === fc ? "selected" : ""}>${c}</option>`).join("");
+  const q = $("fbus").value.toLowerCase();
+  $("catalogo").innerHTML = D.objetos
+    .filter(o => (fc === "Todas" || o.cat === fc) && o.nom.toLowerCase().includes(q))
+    .map(o => `<article><h3>${o.nom}</h3><p>${o.cat}</p>` +
+      (abierto(o) ? `<span class="estado no">Prestado</span>`
+        : `<span class="estado ok">Disponible</span> <button class="mini" data-prestar="${o.id}">Prestar</button>`) +
+      `</article>`).join("") || "<p>No hay resultados.</p>";
+
+  $("sobj").innerHTML = libres.map(o => `<option value="${o.id}">${o.nom}</option>`).join("");
+  $("ssoc").innerHTML = D.socios.map(s => `<option>${s}</option>`).join("");
+
+  const orden = [...D.prestamos].sort((a, b) => (a.dev ? 1 : 0) - (b.dev ? 1 : 0) || a.prev.localeCompare(b.prev));
+  $("tabla").querySelector("tbody").innerHTML = orden.map(p => {
+    const est = p.dev ? `<span class="estado ok">Devuelto</span>`
+      : retrasado(p) ? `<span class="estado mal">Retrasado</span>` : `<span class="estado no">En plazo</span>`;
+    return `<tr class="${retrasado(p) ? "fila-mal" : ""}"><td>${nombre(p.obj)}</td><td>${p.soc}</td><td>${p.sal}</td><td>${p.prev}</td><td>${est}</td>` +
+      `<td>${p.dev ? "" : `<button class="mini" data-devolver="${p.id}">Devolver</button>`}</td></tr>`;
+  }).join("");
+}
+
+document.addEventListener("click", e => {
+  const pr = e.target.dataset.prestar, dv = e.target.dataset.devolver;
+  if (pr) { $("sobj").value = pr; $("nuevo").scrollIntoView({ behavior: "smooth" }); }
+  if (dv) { D.prestamos.find(p => p.id === dv).dev = hoy(); guardar(); $("msg").textContent = "Devolución registrada."; render(); }
+});
+$("registrar").addEventListener("click", () => {
+  const obj = $("sobj").value;
+  if (!obj) { $("msg").textContent = "No quedan objetos disponibles."; return; }
+  D.prestamos.push({ id: "P" + (D.prestamos.length + 1), obj, soc: $("ssoc").value, sal: hoy(), prev: suma(+$("sdias").value), dev: null });
+  guardar(); $("msg").textContent = `Préstamo registrado: ${nombre(obj)} para ${$("ssoc").value}.`; render();
+});
+$("reset").addEventListener("click", () => { D = ejemplo(); guardar(); $("msg").textContent = ""; render(); });
+$("fcat").addEventListener("change", render);
+$("fbus").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

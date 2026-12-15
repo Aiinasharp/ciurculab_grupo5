@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CircuLab · Biblioteca de las cosas del campus UAB</title>
+<meta name="description" content="Biblioteca de las cosas del CircuLab (UAB): préstamo compartido de herramientas y equipos para reducir compras y residuos.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#inicio">CircuLab</a>
+  <nav aria-label="Principal">
+    <a href="#reto">Reto</a><a href="#plan">Plan</a><a href="#costes">Costes y riesgos</a>
+    <a href="#impacto">Impacto</a><a href="#actores">Actores</a><a href="#prototipo">Prototipo</a>
+  </nav>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div>
+    <p class="tag">Gestión de Proyectos · Grupo 5 · UAB 2026/27</p>
+    <h1>La biblioteca de las cosas del CircuLab</h1>
+    <p class="lead">Pide prestado en lugar de comprar. Un servicio compartido de herramientas, electrónica y material para toda la comunidad de la UAB.</p>
+    <p><a class="btn" href="#prototipo">Ver el prototipo</a> <a class="btn alt" href="#plan">Ver el plan</a></p>
+  </div>
+  <div class="ficha" aria-label="Ficha resumen">
+    <h2>Ficha de préstamo</h2>
+    <dl>
+      <dt>Objeto</dt><dd>CircuLab</dd>
+      <dt>Primer año</dt><dd>80 objetos · 250 usuarios · 400 préstamos</dd>
+      <dt>Puesta en marcha</dt><dd>9 semanas (≈ 89 % en plazo)</dd>
+      <dt>Presupuesto</dt><dd>15.000 € / año</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="reto">
+  <h2>1. Reto e idea</h2>
+  <p class="intro">El campus es un laboratorio vivo, pero cada persona compra por su cuenta herramientas y equipos que usa una o dos veces. Eso supone gasto para el alumnado y residuos evitables. CircuLab propone pasar de la propiedad individual al acceso compartido.</p>
+  <div class="cards4">
+    <article><b>1</b><h3>Catálogo y reserva</h3><p>Consulta la disponibilidad desde la app y reserva de 3 a 7 días.</p></article>
+    <article><b>2</b><h3>Recogida y verificación</h3><p>Con tu NIU, verificas el estado del objeto con un código QR.</p></article>
+    <article><b>3</b><h3>Uso y soporte</h3><p>Guías rápidas de uso y seguridad dentro de la app.</p></article>
+    <article><b>4</b><h3>Devolución y revisión</h3><p>Inspección y reparación ligera antes de volver al catálogo.</p></article>
+  </div>
+  <p class="nota"><b>Quién se beneficia:</b> estudiantado, colectivos estudiantiles, PDI y PTGAS; indirectamente, la Oficina de Sostenibilidad y los municipios del entorno.</p>
+</section>
+
+<section id="plan">
+  <h2>2. Diseño y plan de gestión</h2>
+  <div class="kpis">
+    <div><b>80</b>objetos con QR en circulación</div>
+    <div><b>250</b>usuarios activos en 9 meses</div>
+    <div><b>400</b>préstamos acumulados</div>
+    <div><b>9 sem.</b>hasta la inauguración</div>
+  </div>
+
+  <h3>Estructura de desglose del trabajo</h3>
+  <div class="wbs">
+    <div><h4>1. Plataforma digital</h4><ul><li>App de préstamos (AppSheet)</li><li>Dashboard de métricas</li></ul></div>
+    <div><h4>2. Fondo de objetos y espacio</h4><ul><li>Recogida de objetos</li><li>Inventario y etiquetado QR</li><li>Adecuación del espacio</li></ul></div>
+    <div><h4>3. Servicio y atención</h4><ul><li>Encuesta de necesidades</li><li>Acuerdo con la UAB</li><li>Normas y voluntariado</li><li>Prueba piloto</li><li>Comunicación e inauguración</li></ul></div>
+    <div><h4>4. Medición y sostenibilidad</h4><ul><li>Línea base e indicadores</li><li>Seguimiento y revisión</li></ul></div>
+  </div>
+
+  <h3>Cronograma (Gantt, semanas)</h3>
+  <div class="panel"><div id="gantt" class="gantt"></div>
+    <p class="nota">Ámbar: ruta crítica A · C · D · H · I. Borde verde: actividad con holgura.</p></div>
+
+  <h3>Cálculo PERT</h3>
+  <div class="panel"><table id="pert"><thead><tr><th>Actividad</th><th>a</th><th>m</th><th>b</th><th>te</th><th>σ²</th><th>Holgura</th></tr></thead><tbody></tbody></table></div>
+  <p class="nota">σ del proyecto = 0,82 · z = (10 − 9) / 0,82 = 1,22 → probabilidad de terminar en 10 semanas ≈ 89 %.</p>
+
+  <h3>Responsables (RACI simplificado)</h3>
+  <p>Tres roles: <b>Coordinación</b> (encuesta, acuerdo UAB, normas, inauguración), <b>Datos y app</b> (recogida, inventario, AppSheet, piloto) y <b>Web y documentación</b> (adecuación del espacio, web y GitHub). La UAB es consultada en el acuerdo y la comunicación.</p>
+</section>
+
+<section id="costes">
+  <h2>3. Costes y riesgos</h2>
+  <h3>Presupuesto del primer año: 15.000 €</h3>
+  <div class="panel two">
+    <div><h4>Gastos</h4><div id="gastos"></div></div>
+    <div><h4>Ingresos</h4><div id="ingresos"></div></div>
+  </div>
+  <p class="nota">Estimaciones del grupo, a validar con la UAB. El voluntariado aporta trabajo en especie.</p>
+  <h3>Riesgos principales</h3>
+  <div class="panel"><table id="riesgos"><thead><tr><th>Riesgo</th><th>Nivel (P × I)</th><th>Respuesta</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="impacto">
+  <h2>4. Teoría del cambio e impacto</h2>
+  <div class="toc">
+    <div><h4>Inputs</h4><p>Aportación UAB, cuotas, equipo y voluntariado, software abierto.</p></div>
+    <div><h4>Actividades</h4><p>Catalogar, atender, reparar y dar a conocer el servicio.</p></div>
+    <div><h4>Outputs</h4><p>80 objetos, 250 usuarios, 400 préstamos.</p></div>
+    <div><h4>Outcomes</h4><p>Ahorro, nuevos hábitos de consumo, más autonomía y comunidad.</p></div>
+    <div><h4>Impacto</h4><p>Menos residuos y CO₂, economía circular local, acceso equitativo.</p></div>
+  </div>
+  <p class="nota"><b>Indicadores:</b> ahorro medio de 150 €/año por usuario (estimación), 80 % evita una compra, residuos evitados y tasa de reparación. Impacto a dos años: unas 400 compras evitadas y una guía de replicación.</p>
+</section>
+
+<section id="actores">
+  <h2>5. Stakeholders, gobernanza y comunicación</h2>
+  <div class="cards3">
+    <article><h3>Stakeholders clave</h3><p>Oficina de Sostenibilidad y servicios de la UAB, estudiantado y colectivos, PDI y PTGAS, voluntariado, municipios del entorno.</p></article>
+    <article><h3>Gobernanza</h3><p>Equipo gestor con reunión semanal, decisiones por consenso, seguimiento periódico con la UAB, normas de préstamo y datos conformes al RGPD.</p></article>
+    <article><h3>Comunicación</h3><p>Web y redes, carteles y stands en el campus, contacto directo con asociaciones, informes con indicadores a la UAB.</p></article>
+  </div>
+</section>
+
+<section id="prototipo">
+  <h2>6. Prototipo</h2>
+  <p class="intro">Dos piezas: una app de préstamos con Google AppSheet y esta web con el dashboard del proyecto. Se probó con datos ficticios: 30 objetos, 16 socios y 26 préstamos (10 abiertos, 2 retrasados).</p>
+  <div class="cards3">
+    <article><h3>Catálogo</h3><p>Objetos con foto y categoría; estado calculado: disponible o prestado.</p><div class="ph">Pon aquí una captura de la app (img/catalogo.png)</div></article>
+    <article><h3>Préstamo</h3><p>Fechas automáticas, solo objetos libres y botón Devolver.</p><div class="ph">Pon aquí una captura de la app (img/prestamo.png)</div></article>
+    <article><h3>Seguimiento</h3><p>Préstamos abiertos y retrasados resaltados.</p><div class="ph">Pon aquí una captura de la app (img/retrasados.png)</div></article>
+  </div>
+  <p><a class="btn" href="#" id="enlaceApp">Abrir la app de AppSheet</a> <a class="btn alt" href="https://github.com/Aiinasharp/circulab_grupo5">Repositorio en GitHub</a></p>
+</section>
+
+<section id="conclusiones">
+  <h2>7. Conclusiones</h2>
+  <p>CircuLab convierte un problema cotidiano del campus en un servicio compartido. El plan es realista (9 semanas, ≈ 89 % de probabilidad de cumplir 10), el presupuesto tiene financiación mixta y los riesgos principales tienen respuesta. Los próximos pasos son cerrar el acuerdo con la UAB, hacer la prueba piloto y preparar una guía de replicación.</p>
+</section>
+</main>
+
+<footer>
+  <p>Aina Sharp, Miriam Gómez y Mireia Rodriguez · Grupo 5 · Gestión de Proyectos · UAB 2026/27</p>
+  <p>Datos de préstamos ficticios · Contenido bajo licencia CC BY 4.0</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
