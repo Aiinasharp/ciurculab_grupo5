@@ -40,9 +40,9 @@ Para asegurar una correcta organización, las responsabilidades se dividen de la
 
 ### Análisis PERT y Ruta Crítica
 
-Para determinar la duración mínima del proyecto y gestionar la incertidumbre de los plazos, se ha aplicado la metodología **PERT** (estimando escenarios optimista $t_o$, más probable $t_m$ y pesimista $t_p$ mediante $t_e = \frac{t_o + 4t_m + t_p}{6}$) junto con el método de la **Ruta Crítica (CPM)**:
+Para determinar la duración mínima del proyecto y gestionar los posibles desajustes de los plazos, hemos aplicado la metodología **PERT** (estimando escenarios optimista $t_o$, más probable $t_m$ y pesimista $t_p$ mediante $t_e = \frac{t_o + 4t_m + t_p}{6}$) junto con el método de la **Ruta Crítica (CPM)**:
 
 * **Duración total esperada:** **9 semanas**.
-* **Ruta Crítica principal:** $A \rightarrow C \rightarrow F \rightarrow G \rightarrow H \rightarrow I$ ($2 + 2 + 1 + 1 + 2 + 1 = \mathbf{9\text{ semanas}}$). Cualquier retraso en estas actividades (o en sus paralelas **B** y **E**, que comparten idéntica duración) desplazará directamente la fecha de cierre del proyecto.
-* **Holgura del proyecto:** La actividad **D (Dashboard y pruebas UX)** dispone de **1 semana de holgura** (finaliza en S5, mientras que **H** no comienza hasta S7 tras concluir la campaña **G** en S6), lo que permite absorber posibles ajustes técnicos sin comprometer la operación piloto.
-* **Análisis probabilístico PERT:** Considerando la varianza de las tareas con mayor incertidumbre externa (**B** por trámites institucionales y **E** por tiempos de suministro), la probabilidad de completar el lanzamiento y la evaluación piloto en un máximo de 10 semanas es $P(T \le 10) \approx 89\%$.
+* **Ruta Crítica principal:** $A \rightarrow C \rightarrow F \rightarrow G \rightarrow H \rightarrow I$ ($2 + 2 + 1 + 1 + 2 + 1 = \mathbf{9\text{ semanas}}$). Cualquier retraso en estas actividades (o en sus paralelas **B** y **E**, que comparten idéntica duración) hace que la fecha de cierre del proyecto no sea la esperada.
+* **Holgura del proyecto:** La actividad **D** (Dashboard y pruebas UX) dispone de 1 semana de holgura (finaliza en S5, mientras que **H** no comienza hasta S7 tras concluir la campaña **G** en S6), lo que permite absorber posibles ajustes técnicos sin comprometer la operación piloto.
+* **Análisis probabilístico PERT:** Considerando la varianza de las tareas con mayor incertidumbre externa (**B** por trámites institucionales y **E** por tiempos de suministro), la probabilidad de completar el lanzamiento y la evaluación piloto en un máximo de 10 semanas es $ P(T \le 10) \approx 89\%$.
