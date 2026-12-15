@@ -44,5 +44,5 @@ Para determinar la duración mínima del proyecto y gestionar los posibles desaj
 
 * **Duración total esperada:** **9 semanas**.
 * **Ruta Crítica principal:** $A \rightarrow C \rightarrow F \rightarrow G \rightarrow H \rightarrow I$ ($2 + 2 + 1 + 1 + 2 + 1 = \mathbf{9\text{ semanas}}$). Cualquier retraso en estas actividades (o en sus paralelas **B** y **E**, que comparten idéntica duración) hace que la fecha de cierre del proyecto no sea la esperada.
-* **Holgura del proyecto:** La actividad **D** (Dashboard y pruebas UX) dispone de 1 semana de holgura (finaliza en S5, mientras que **H** no comienza hasta S7 tras concluir la campaña **G** en S6), lo que permite absorber posibles ajustes técnicos sin comprometer la operación piloto.
+* **Holgura del proyecto:** La actividad **D** (Dashboard y pruebas UX) dispone de 1 semana de margen dado que finaliza en S5. Por otro lado, **H** no comienza hasta la semana 7 tras concluir la campaña **G** en S6, lo que deja margen para arreglar fallos sin afectar al piloto
 * **Análisis probabilístico PERT:** Considerando la varianza de las tareas con mayor incertidumbre externa (**B** por trámites institucionales y **E** por tiempos de suministro), la probabilidad de completar el lanzamiento y la evaluación piloto en un máximo de 10 semanas es $ P(T \le 10) \approx 89\%$.
