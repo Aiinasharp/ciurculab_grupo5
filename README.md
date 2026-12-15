@@ -22,3 +22,16 @@ Para asegurar una correcta organización, las responsabilidades se dividen de la
 * **Mireia** - *Gestión de Proyecto y Diseño (UX/UI):* Encargado del tablero Kanban, diagramas de Gantt y diseño de la interfaz de usuario de la plataforma.
 * **Miriam** - *Desarrollo Front-end:* Implementación de las vistas de la página web y conexión con el sistema de catálogo.
 * **Aina** - *Desarrollo Back-end y Base de Datos:* Creación de la lógica del servidor, gestión de usuarios UAB y sistema de reservas.
+
+## 4. Cronograma (Gantt, PERT y Ruta Crítica)
+| Actividad | Predecesoras | Duración | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **A. Análisis y catálogo inicial** | — | 2 sem. | ⬜ | ⬜ | | | | | | | |
+| **B. Reglamento y gobernanza** | — | 2 sem. | ⬜ | ⬜ | | | | | | | |
+| **C. Desarrollo App en AppSheet** | A, B | 2 sem. | | | ⬜ | ⬜ | | | | | |
+| **E. Acondicionamiento y QR** | A | 2 sem. | | | ⬜ | ⬜ | | | | | |
+| **D. Dashboard y pruebas UX** | C | 1 sem. | | | | | ⬜ | | | | |
+| **F. Alta y verificación inventario** | C, E | 1 sem. | | | | | ⬜ | | | | |
+| **G. Campaña comunicación UAB** | B, F | 1 sem. | | | | | | ⬜ | | | |
+| **H. Operación piloto y talleres** | D, F, G | 2 sem. | | | | | | | ⬜ | ⬜ | |
+| **I. Evaluación e informe final** | H | 1 sem. | | | | | | | | | ⬜ |
