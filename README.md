@@ -30,7 +30,7 @@ Para asegurar una correcta organización, las responsabilidades se dividen de la
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **A. Análisis y catálogo inicial** | — | ⬜ | ⬜ | | | | | | | |
 | **B. Reglamento y gobernanza** | — | ⬜ | ⬜ | | | | | | | |
-| **C. Desarrollo App en AppSheet** | A, B | | | ⬜ | ⬜ | | | | | |
+| **C. Web hecha con HTML/CSS/JS** | A, B | | | ⬜ | ⬜ | | | | | |
 | **E. Acondicionamiento y QR** | A | | | ⬜ | ⬜ | | | | | |
 | **D. Dashboard y pruebas UX** | C | | | | | ⬜ | | | | |
 | **F. Alta y verificación inventario** | C, E | | | | | ⬜ | | | | |
